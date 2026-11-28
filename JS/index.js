@@ -86,3 +86,21 @@ const finalOrder = updateOrders.filter((el) => {
 });
 
 console.log(finalOrder);
+
+// применить скидку к кажому заказу кроме заказов со статусом канселд. От 150К 10%, от 200К 20%
+
+const orderLast = updateOrders.map((el) => {
+  let discountPrice = 0;
+  if (el.status !== "canselled") {
+    if (el.totalPrice >= 150000) {
+      discountPrice = 15;
+    } else if (el.totalPrice >= 200000) {
+      discountPrice = 20;
+    }
+    const finalPrice = el.totalPrice - el.totalPrice * (discountPrice / 100);
+
+    return { ...el, finalPrice };
+  }
+});
+
+console.log(orderLast);
