@@ -78,3 +78,11 @@ const updateOrders = orders.map((el) => {
 console.log(updateOrders);
 
 // Запомнить, что в редьюсе АКК обязательно используется, то что в конце скобки после зпятой, это его начальное значение
+
+//Задание вывести массив с объектами со статусом Комплитед, и с сумой заказа не менее 150К, и с кол-вом таваров не менее 3х
+
+const finalOrder = updateOrders.filter((el) => {
+  return el.status === "completed" && el.totalPrice > 150000 && el.totalQuantity > 3;
+});
+
+console.log(finalOrder);
