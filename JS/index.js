@@ -103,4 +103,28 @@ const orderLast = updateOrders.map((el) => {
   }
 });
 
-console.log(orderLast);
+const expensiveItem = updateOrders.filter((el) => {
+  const expensiveProducts = el.products.filter((product) => {
+    return product.price > 100_000;
+  });
+
+  return expensiveProducts.length > 0;
+});
+
+console.log(expensiveItem);
+
+// .length показывает, сколько элементов в массиве
+
+const expensiveOrdr = updateOrders.filter((el) => {
+  return el.status === "completed";
+});
+
+const mostExpensive = expensiveOrdr.reduce((bestOrder, currentOrder) => {
+  if (currentOrder.totalPrice > bestOrder.totalPrice) {
+    return currentOrder;
+  }
+
+  return bestOrder;
+}, expensiveOrdr[0]);
+
+console.log(mostExpensive);
